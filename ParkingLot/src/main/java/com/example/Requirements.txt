@@ -1,0 +1,26 @@
+The parking lot should have multiple levels, each level with a certain number of parking spots.
+The parking lot should support different types of vehicles, such as cars, motorcycles, and trucks.
+Each parking spot should be able to accommodate a specific type of vehicle.
+The system should assign a parking spot to a vehicle upon entry and release it when the vehicle exits.
+The system should track the availability of parking spots and provide real-time information to customers.
+The system should handle multiple entry and exit points and support concurrent access.
+
+
+
+Classes:
+
+--enums
+VehicleType : CAR , BIKE , TRUCK
+ParkingSpotType : CAR_PARKING_SPOT , BIKE_PARKING_SPOT , TRUCK_PARKING_SPOT
+ParkingStatus : AVAILABLE , OCCUPIED
+
+--direct classes
+1. ParkingLot : String parkingLotId , List<Level> levels , List<Entry> entries , List<Exit> exits
+2. Level : String levelId , List<ParkingSpot> parkingSpots
+3. ParkingSpot : String spotId , ParkingSpotType parkingSpotType , ParkingStatus parkingStatus
+4. Vehicle : String vehicleId , VehicleType vehicleType
+5. Entry : String entryId , ParkingSpot findParkingSpot(Vehicle vehicle) , Ticket reserveParkingSpot(ParkingSpot parkingSpot)
+6. Exit : String exitId , int calculateFare(Ticket ticket) , void makePayment(int amount) , void unreserveParkingSpot(ParkingSpot parkingSpot)
+
+--join classes
+1. Ticket : String ticketId , Vehicle vehicle , ParkingSpot parkingSpot
